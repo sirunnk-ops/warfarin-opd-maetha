@@ -601,6 +601,15 @@
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   }
+    .chk-cal-tbl.p2-lg td { height: 92px; padding: 5px 6px; font-size: 0.9rem; }
+  .chk-cal-tbl.p2-md td { height: 74px; padding: 4px 5px; font-size: 0.86rem; }
+  .chk-cal-tbl.p2-sm td { height: 61px; padding: 3px 4px; font-size: 0.82rem; }
+  .w-a4-page { background: #ffffff; page-break-after: always; break-after: page; }
+  .w-a4-page:last-child { page-break-after: auto; break-after: auto; }
+  #previewModal .preview-paper { background: transparent; padding: 0; box-shadow: none; }
+  #previewModal .w-a4-page { background: #ffffff; padding: 8mm 9mm; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); margin-bottom: 18px; }
+  .w-p2-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2.2px solid #0f2942; padding-bottom: 6px; margin-bottom: 8px; }
+  .w-p2-remind { margin-top: 8px; padding: 7px 11px; background: #fff5f5; border: 1.8px solid #dc2626; border-left: 5px solid #dc2626; border-radius: 7px; font-size: 0.88rem; font-weight: 800; color: #991b1b; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   #print-sheet { display: none; }
   @page {
     size: A4 portrait;
@@ -612,7 +621,15 @@
     #print-sheet { display: block !important; padding: 0 !important; width: 100% !important; }
     #print-sheet .cal-grid { grid-template-columns: repeat(7, 1fr) !important; gap: 5px !important; }
     #print-sheet .cal-day { min-height: 82px !important; border: 1.5px solid #334155 !important; border-radius: 7px !important; }
-    #print-sheet .cal-day-body { padding: 4px 2px !important; min-height: 36px !important; }
+    #print-sheet .cal-day-body { padding: 3px 2px !important; min-height: 32px !important; }
+    #print-sheet .w-a4-page { padding: 0 !important; margin: 0 !important; box-shadow: none !important; page-break-after: always !important; break-after: page !important; }
+    #print-sheet .w-a4-page:last-child { page-break-after: auto !important; break-after: auto !important; }
+    #print-sheet .chk-cal-tbl td { height: 57px !important; padding: 3px 4px !important; }
+    #print-sheet .chk-cal-tbl.compact td { height: 48px !important; padding: 2px 4px !important; }
+    #print-sheet .chk-cal-tbl.p2-lg td { height: 92px !important; padding: 5px 6px !important; }
+    #print-sheet .chk-cal-tbl.p2-md td { height: 74px !important; padding: 4px 5px !important; }
+    #print-sheet .chk-cal-tbl.p2-sm td { height: 61px !important; padding: 3px 4px !important; }
+    .w-p2-remind { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .cal-day-hdr, .chk-cal-tbl th, .chk-fu-day, .a4-advice-box, .chk-off-badge, .a4-sec-title, .a4-card-meta {
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
@@ -740,21 +757,33 @@
         </div>
 
         <div class="toolbar" style="margin-top:12px;">
-          <label style="font-size:0.86rem; font-weight:600;">ระยะเวลานัด:</label>
-          <select id="fuWeeks" onchange="recalcAll()" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); font-weight:600;">
-            <option value="1">1 สัปดาห์ (7 วัน)</option>
-            <option value="2">2 สัปดาห์ (14 วัน)</option>
-            <option value="3">3 สัปดาห์ (21 วัน)</option>
-            <option value="4" selected>4 สัปดาห์ (28 วัน / 1 เดือน)</option>
-            <option value="6">6 สัปดาห์ (42 วัน)</option>
-            <option value="8">8 สัปดาห์ (56 วัน / 2 เดือน)</option>
-            <option value="10">10 สัปดาห์ (70 วัน)</option>
-            <option value="12">12 สัปดาห์ (84 วัน / 3 เดือน)</option>
-            <option value="14">14 สัปดาห์ (98 วัน)</option>
+          <label style="font-size:0.86rem; font-weight:700;">ระยะเวลานัดคลินิก / ดูอาการ:</label>
+          <select id="fuWeeks" onchange="onFuModeChange()" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); font-weight:700;">
+            <option value="7">1 สัปดาห์ (7 วัน — นัดดูอาการ • 1 แผ่น A4)</option>
+            <option value="14">2 สัปดาห์ (14 วัน — นัดดูอาการ • 1 แผ่น A4)</option>
+            <option value="21">3 สัปดาห์ (21 วัน • 1 แผ่น A4)</option>
+            <option value="28" selected>4 สัปดาห์ (28 วัน / 1 เดือน • 1 แผ่น A4)</option>
+            <option value="35">5 สัปดาห์ (35 วัน • 2 แผ่น A4)</option>
+            <option value="42">6 สัปดาห์ (42 วัน • 2 แผ่น A4)</option>
+            <option value="49">7 สัปดาห์ (49 วัน • 2 แผ่น A4)</option>
+            <option value="56">8 สัปดาห์ (56 วัน / 2 เดือน • 2 แผ่น A4)</option>
+            <option value="63">9 สัปดาห์ (63 วัน • 2 แผ่น A4)</option>
+            <option value="70">10 สัปดาห์ (70 วัน • 2 แผ่น A4)</option>
+            <option value="77">11 สัปดาห์ (77 วัน • 2 แผ่น A4)</option>
+            <option value="84">12 สัปดาห์ (84 วัน / 3 เดือน • 2 แผ่น A4)</option>
+            <option value="91">13 สัปดาห์ (91 วัน • 2 แผ่น A4)</option>
+            <option value="98">14 สัปดาห์ (98 วัน • 2 แผ่น A4)</option>
+            <option value="custom">กำหนดวันนัดคลินิกเอง (เลือกจำนวนวัน / วันที่นัด)</option>
           </select>
-          <span style="font-size:0.86rem; font-weight:600; color:var(--blue); margin-left:auto;">
+          <span style="font-size:0.86rem; font-weight:700; color:var(--blue); margin-left:auto;">
             วันนัดถัดไป: <span id="nextFuDate">-</span>
           </span>
+        </div>
+        <div id="customFuWrap" style="display:none; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:8px 10px; margin-top:6px;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:0.84rem; font-weight:700; color:#1e3a8a;">
+            <label>จำนวนวันนัด (1–98 วัน): <input type="number" id="customDays" min="1" max="98" value="30" oninput="syncCustomFromDays()" style="width:68px; padding:4px 6px; border:1px solid #93c5fd; border-radius:6px; font-weight:800; text-align:center;"></label>
+            <label>หรือเลือกวันนัดจริง: <input type="date" id="customDate" onchange="syncCustomFromDate()" style="padding:4px 8px; border:1px solid #93c5fd; border-radius:6px; font-weight:700;"></label>
+          </div>
         </div>
 
         <div class="summary-strip">
@@ -1209,7 +1238,9 @@ function recalcAll() {
   const majorBleed = document.getElementById('majorBleed').value === 'yes';
   const highRisk = document.getElementById('highRiskSelect').value === 'yes';
   const dx = document.getElementById('dxText').value.trim() || '................';
-  const fuWeeks = parseInt(document.getElementById('fuWeeks').value, 10) || 4;
+  const fuDays = getFuDays();
+  const startDate = getStartDate();
+  const jsToMonIdx = jsDay => (jsDay === 0 ? 6 : jsDay - 1);
 
   // 1. Guideline recommendation
   const rec = getMaethaRecommendation(target, inr, oldDose, majorBleed, highRisk);
@@ -1225,16 +1256,25 @@ function recalcAll() {
     lastRecommendedMid = 0;
   }
 
-  // 2. Weekly table & dispense count
-  document.getElementById('hdrDispense').textContent = `จ่าย (${fuWeeks} wk)`;
+  // 2. Weekly table & exact real-day dispense count
+  document.getElementById('hdrDispense').textContent = `จ่าย (${formatFuShort(fuDays)})`;
   let totalMgWk = 0;
   const dayData = DAYS.map(d => ({ ...d, pills: [], mg: 0 }));
 
+  const weekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < fuDays; i++) {
+    const dt = new Date(startDate);
+    dt.setDate(startDate.getDate() + i);
+    weekdayCounts[jsToMonIdx(dt.getDay())]++;
+  }
+
   STRENGTHS.forEach(s => {
     let tabWk = 0;
+    let exactDispTabs = 0;
     DAYS.forEach((d, dIdx) => {
       const val = parseFloat(document.getElementById(`d_${s.mg}_${d.key}`).value) || 0;
       tabWk += val;
+      exactDispTabs += val * weekdayCounts[dIdx];
       if (val > 0) {
         dayData[dIdx].mg += val * s.mg;
         const full = Math.floor(val);
@@ -1247,7 +1287,7 @@ function recalcAll() {
     totalMgWk += mgWk;
     document.getElementById(`rowMg_${s.mg}`).textContent = Number(mgWk.toFixed(2));
     document.getElementById(`rowTab_${s.mg}`).textContent = Number(tabWk.toFixed(2));
-    document.getElementById(`rowDisp_${s.mg}`).textContent = Math.ceil(tabWk * fuWeeks);
+    document.getElementById(`rowDisp_${s.mg}`).textContent = Math.ceil(exactDispTabs - 1e-9);
   });
 
   const avgDay = totalMgWk / 7;
@@ -1257,10 +1297,11 @@ function recalcAll() {
   document.getElementById('sumPctChange').textContent = (pct > 0 ? '+' : '') + pct.toFixed(1) + '%';
 
   // Next F/U date (Thai Buddhist Era)
-  const dNext = new Date();
-  dNext.setDate(dNext.getDate() + fuWeeks * 7);
+  const dNext = new Date(startDate);
+  dNext.setDate(startDate.getDate() + fuDays);
   const thaiDate = dNext.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
-  document.getElementById('nextFuDate').textContent = thaiDate;
+  const nPages = fuDays > 28 ? 2 : 1;
+  document.getElementById('nextFuDate').textContent = `${thaiDate} (${fuDays} วัน • ${nPages} แผ่น A4)`;
 
   // 3. Concordance Check
   const cBadge = document.getElementById('concordanceBadge');
@@ -1296,7 +1337,7 @@ function recalcAll() {
       </div>`;
   }).join('');
   document.getElementById('visualCalendar').innerHTML = calHtml;
-  const a4Html = buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks);
+  const a4Html = buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuDays);
   document.getElementById('printContentInner').innerHTML = a4Html;
   if (document.getElementById('previewModal').classList.contains('open')) {
     document.getElementById('previewPaperInner').innerHTML = a4Html;
@@ -1311,7 +1352,7 @@ function recalcAll() {
   document.getElementById('noteAdherence').value =
     `ใช้ยาวาร์ฟารินถูกต้อง ไม่ลืม = ${oldDose} mg/wk , no sig drug and food interaction (INR ${inr.toFixed(2)}, Target ${target})`;
   document.getElementById('notePlan').value =
-    `INR ${inr.toFixed(2)} (target ${target}) | เดิม ${oldDose} mg/wk -> แนวทาง รพ.แม่ทา: ${rec.shortPlan} | ปรับจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${dispSummary || 'Off'}) นัด ${fuWeeks} wk (${thaiDate})`;
+    `INR ${inr.toFixed(2)} (target ${target}) | เดิม ${oldDose} mg/wk -> แนวทาง รพ.แม่ทา: ${rec.shortPlan} | ปรับจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${dispSummary || 'Off'}) นัด ${formatFuLabel(fuDays)} (${thaiDate})`;
   document.getElementById('notePopup').value =
     `ผู้ป่วยได้รับยาวาร์ฟาริน (warfarin) โปรดระมัดระวังการใช้ยาร่วมกัน หลีกเลี่ยงการฉีดยาเข้ากล้ามเนื้อ (IM) Dx: ${dx} | Target INR: ${target}`;
   document.getElementById('noteCqi').value =
@@ -1497,99 +1538,91 @@ function formatThaiFull(d) {
   return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
 }
 
-function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
+function getStartDate() {
+  const startVal = document.getElementById('startDate')?.value;
+  const d = startVal ? new Date(startVal + 'T00:00:00') : new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+function getFuDays() {
+  const sel = document.getElementById('fuWeeks')?.value || '28';
+  if (sel === 'custom') {
+    const v = parseInt(document.getElementById('customDays')?.value, 10);
+    return Math.max(1, Math.min(98, isNaN(v) ? 28 : v));
+  }
+  return Math.max(1, parseInt(sel, 10) || 28);
+}
+function formatFuLabel(fuDays) {
+  return (fuDays % 7 === 0) ? `${fuDays / 7} สัปดาห์ (${fuDays} วัน)` : `${fuDays} วัน`;
+}
+function formatFuShort(fuDays) {
+  return (fuDays % 7 === 0) ? `${fuDays / 7} wk` : `${fuDays} วัน`;
+}
+function onFuModeChange() {
+  const sel = document.getElementById('fuWeeks').value;
+  const wrap = document.getElementById('customFuWrap');
+  if (wrap) wrap.style.display = (sel === 'custom') ? 'block' : 'none';
+  if (sel === 'custom') syncCustomFromDays();
+  else recalcAll();
+}
+function syncCustomFromDays() {
+  const days = Math.max(1, Math.min(98, parseInt(document.getElementById('customDays')?.value, 10) || 28));
+  const d = getStartDate();
+  d.setDate(d.getDate() + days);
+  const cd = document.getElementById('customDate');
+  if (cd) cd.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  recalcAll();
+}
+function syncCustomFromDate() {
+  const val = document.getElementById('customDate')?.value;
+  if (val) {
+    const targetD = new Date(val + 'T00:00:00');
+    const diff = Math.round((targetD.getTime() - getStartDate().getTime()) / 86400000);
+    const clamped = Math.max(1, Math.min(98, diff > 0 ? diff : 1));
+    const cd = document.getElementById('customDays');
+    if (cd) cd.value = clamped;
+  }
+  recalcAll();
+}
+
+function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuDays) {
   const ptName = (document.getElementById('ptName')?.value || '').trim() || '......................................................';
   const specialNote = (document.getElementById('ptSpecialNote')?.value || '').trim();
-  const startVal = document.getElementById('startDate')?.value;
-  const startDate = startVal ? new Date(startVal + 'T00:00:00') : new Date();
-  startDate.setHours(0,0,0,0);
-
+  const startDate = getStartDate();
   const fuDate = new Date(startDate);
-  fuDate.setDate(fuDate.getDate() + fuWeeks * 7);
+  fuDate.setDate(fuDate.getDate() + fuDays);
+  const hasPage2 = fuDays > 28;
+  const jsToMonIdx = jsDay => (jsDay === 0 ? 6 : jsDay - 1);
 
-  // Build concise text per weekday (index 0=Mon .. 6=Sun)
   const dayBrief = dayData.map(d => {
     if (!d.pills.length) return '<span class="chk-off">หยุดยา</span>';
     const grouped = {};
-    d.pills.forEach(p => {
-      const k = p.s.mg;
-      grouped[k] = (grouped[k] || 0) + (p.half ? 0.5 : 1);
-    });
+    d.pills.forEach(p => { grouped[p.s.mg] = (grouped[p.s.mg] || 0) + (p.half ? 0.5 : 1); });
     return Object.entries(grouped).map(([mg, cnt]) => {
       const cTxt = cnt === 0.5 ? '½' : (cnt % 1 === 0.5 ? `${Math.floor(cnt)}½` : `${cnt}`);
       return `${mg}mg×${cTxt}`;
     }).join(' + ');
   });
 
-  // Compact visual pill strip (7 days) — larger pills & text for elderly readability
   const stripHtml = dayData.map((d, idx) => {
     const svgs = d.pills.length
       ? `<div class="pill-row">${d.pills.map(p => pillSvg(p.s, p.half, 30)).join('')}</div>`
       : `<span class="chk-off-badge">หยุดยา</span>`;
     return `
       <div class="cal-day">
-        <div class="cal-day-hdr ${d.cls}" style="padding:4px 2px; font-size:0.92rem; font-weight:800;">${d.label}</div>
+        <div class="cal-day-hdr ${d.cls}" style="padding:4px 2px; font-size:0.9rem; font-weight:800;">${d.label}</div>
         <div class="cal-day-body">${svgs}</div>
-        <div class="cal-day-foot" style="font-size:0.82rem; font-weight:800; padding:3px 2px; color:#0f2942;">${dayBrief[idx]}</div>
+        <div class="cal-day-foot" style="font-size:0.8rem; font-weight:800; padding:3px 2px; color:#0f2942;">${dayBrief[idx]}</div>
       </div>`;
   }).join('');
 
-  // Build real-date Check-off Calendar from startDate to fuDate (Mon..Sun rows)
-  const jsToMonIdx = jsDay => (jsDay === 0 ? 6 : jsDay - 1);
-  const startMonOffset = jsToMonIdx(startDate.getDay());
-  const totalDays = fuWeeks * 7 + 1;
-  const gridStart = new Date(startDate);
-  gridStart.setDate(gridStart.getDate() - startMonOffset);
-
-  const totalCells = Math.ceil((startMonOffset + totalDays) / 7) * 7;
-  const totalRows = totalCells / 7;
-  const isCompact = totalRows > 6;
-  const calPillSize = isCompact ? 21 : 28;
-
-  // Build pill icon HTML per weekday for Section 2 calendar cells
-  const dayCellPills = dayData.map(d => {
-    if (!d.pills.length) return '<span class="chk-off-badge">หยุดยา</span>';
-    const sz = d.pills.length >= 4 ? Math.max(15, calPillSize - 4) : calPillSize;
-    return d.pills.map(p => pillSvg(p.s, p.half, sz)).join('');
-  });
-
-  let rowsHtml = '';
-  for (let r = 0; r < totalRows; r++) {
-    rowsHtml += '<tr>';
-    for (let c = 0; c < 7; c++) {
-      const cellDate = new Date(gridStart);
-      cellDate.setDate(gridStart.getDate() + r * 7 + c);
-      const diffMs = cellDate.getTime() - startDate.getTime();
-      const diffDays = Math.round(diffMs / 86400000);
-      if (diffDays < 0 || diffDays > fuWeeks * 7) {
-        rowsHtml += '<td class="chk-empty"></td>';
-      } else if (diffDays === fuWeeks * 7) {
-        rowsHtml += `<td class="chk-fu-day">
-          <div class="chk-cell-top"><span>${formatThaiShort(cellDate)}</span></div>
-          <div style="font-weight:800; color:#92400e; font-size:${isCompact ? '0.78rem' : '0.9rem'}; margin-top:4px; text-align:center; line-height:1.25;">★ วันนัด<br>ตรวจเลือด</div>
-        </td>`;
-      } else {
-        rowsHtml += `<td>
-          <div class="chk-cell-top">
-            <span>${formatThaiShort(cellDate)}</span>
-            <span class="chk-box"></span>
-          </div>
-          <div class="chk-pill-wrap">${dayCellPills[c]}</div>
-          ${dayData[c].pills.length ? `<div class="chk-dose-txt">${dayBrief[c]}</div>` : ''}
-        </td>`;
-      }
-    }
-    rowsHtml += '</tr>';
-  }
-
-  // Collect tailored advice items checked by pharmacist
   const advList = [];
   if (document.getElementById('adv_veg')?.checked)
     advList.push('<strong>กินผักใบเขียวสม่ำเสมอ (ไม่ต้องงด):</strong> คะน้า บรอกโคลี ผักบุ้ง ชะอม ตำลึง ในปริมาณใกล้เคียงเดิมทุกสัปดาห์ เพื่อไม่ให้ค่าเลือด INR แกว่ง');
   if (document.getElementById('adv_herb')?.checked)
-    advList.push('<strong>งดเด็ดขาด:</strong> ยาต้ม ยาหม้อ ยาลูกกลอน สมุนไพรแคปซูล/อาหารเสริม (แปะก๊วย โสม กระเทียมสกัด น้ำมันปลา ขมิ้นชัน ฟ้าทะลายโจร กัญชา)');
+    advList.push('<strong>งดเด็ดขาด:</strong> ยาต้ม ยาหม้อ ยาลูกกลอน สมุนไพรแคปซูล/อาหารเสริม (แปะก๊วย โสม กระเทียมสกัด น้ำมันปลา ขมิ้นชัน <span style="white-space:nowrap;">ฟ้าทะลายโจร</span> กัญชา)');
   if (document.getElementById('adv_nsaid')?.checked)
-    advList.push('<strong>งดยาชุดแก้ปวด / กลุ่ม NSAIDs:</strong> ยาแก้ปวดข้อ คลายเส้น ไอบูโพรเฟน (เสี่ยงเลือดออกในกระเพาะสูงมาก)');
+    advList.push('<strong>งดยาชุดแก้ปวด / กลุ่ม NSAIDs:</strong> ยาแก้ปวดข้อ คลายเส้น <span style="white-space:nowrap;">ไอบูโพรเฟน</span> (เสี่ยงเลือดออกในกระเพาะสูงมาก)');
   if (document.getElementById('adv_fruit')?.checked)
     advList.push('<strong>เลี่ยงผลไม้/น้ำผลไม้เข้มข้น:</strong> แครนเบอร์รี่ เกรปฟรุต ส้มโอ ทับทิม โกจิเบอร์รี่ (เก๋ากี้)');
   if (document.getElementById('adv_kiwi')?.checked)
@@ -1600,22 +1633,63 @@ function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
     advList.push('<strong>หากลืมกินยา:</strong> กินทันทีเมื่อนึกได้ในวันเดียวกัน หากข้ามวันให้ข้ามมื้อนั้นไปเลย <strong>ห้ามกินเบิ้ล 2 เท่าเด็ดขาด</strong>');
 
   const specialHtml = specialNote
-    ? `<div style="margin-bottom:7px; padding:6px 10px; background:#fef3c7; border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:6px; font-weight:800; font-size:1.0rem; color:#92400e;">คำสั่งพิเศษสำหรับคุณ: ${specialNote}</div>`
+    ? `<div style="margin-bottom:7px; padding:6px 10px; background:#fef3c7; border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:6px; font-weight:800; font-size:0.96rem; color:#92400e;">คำสั่งพิเศษสำหรับคุณ: ${specialNote}</div>`
     : '';
 
-  return `
-    <div class="print-hdr" style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:2.2px solid #0f2942; padding-bottom:6px; margin-bottom:8px;">
+  function buildCalRows(startOff, endOff, pillSize) {
+    const sDate = new Date(startDate); sDate.setDate(startDate.getDate() + startOff);
+    const monOff = jsToMonIdx(sDate.getDay());
+    const gridStart = new Date(sDate); gridStart.setDate(sDate.getDate() - monOff);
+    const rows = Math.ceil((monOff + (endOff - startOff + 1)) / 7);
+    const cellPills = dayData.map(d => {
+      if (!d.pills.length) return '<span class="chk-off-badge">หยุดยา</span>';
+      const sz = d.pills.length >= 4 ? Math.max(16, pillSize - 5) : pillSize;
+      return d.pills.map(p => pillSvg(p.s, p.half, sz)).join('');
+    });
+    let rowsHtml = '';
+    for (let r = 0; r < rows; r++) {
+      rowsHtml += '<tr>';
+      for (let c = 0; c < 7; c++) {
+        const cd = new Date(gridStart); cd.setDate(gridStart.getDate() + r * 7 + c);
+        const absDiff = Math.round((cd.getTime() - startDate.getTime()) / 86400000);
+        if (absDiff < startOff || absDiff > endOff) {
+          rowsHtml += '<td class="chk-empty"></td>';
+        } else if (absDiff === fuDays) {
+          rowsHtml += `<td class="chk-fu-day">
+            <div class="chk-cell-top"><span>${formatThaiShort(cd)}</span></div>
+            <div style="font-weight:800; color:#92400e; font-size:0.88rem; margin-top:4px; text-align:center; line-height:1.2;">★ วันนัด<br>ตรวจเลือด</div>
+          </td>`;
+        } else {
+          rowsHtml += `<td>
+            <div class="chk-cell-top"><span>${formatThaiShort(cd)}</span><span class="chk-box"></span></div>
+            <div class="chk-pill-wrap">${cellPills[c]}</div>
+            ${dayData[c].pills.length ? `<div class="chk-dose-txt">${dayBrief[c]}</div>` : ''}
+          </td>`;
+        }
+      }
+      rowsHtml += '</tr>';
+    }
+    return { html: rowsHtml, rows };
+  }
+
+  const p1End = hasPage2 ? 27 : fuDays;
+  const p1Cal = buildCalRows(0, p1End, 25);
+  const p1Sec2Right = hasPage2 ? `เดือนที่ 1 (28 วันแรก) • รวม ${formatFuLabel(fuDays)}` : `ระยะเวลา ${formatFuLabel(fuDays)}`;
+
+  let out = `
+  <div class="w-a4-page">
+    <div class="print-hdr" style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:2.2px solid #0f2942; padding-bottom:6px; margin-bottom:7px;">
       <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-        <img src="${MOPH_LOGO_URI}" alt="ตรากระทรวงสาธารณสุข" style="width:52px; height:52px; object-fit:contain;">
-        <div style="width:1.5px; height:38px; background:#cbd5e1;"></div>
-        <img src="${MAETHA_LOGO_URI}" alt="Logo โรงพยาบาลแม่ทา" style="height:48px; width:auto; object-fit:contain;">
+        <img src="${MOPH_LOGO_URI}" alt="ตรากระทรวงสาธารณสุข" style="width:50px; height:50px; object-fit:contain;">
+        <div style="width:1.5px; height:36px; background:#cbd5e1;"></div>
+        <img src="${MAETHA_LOGO_URI}" alt="Logo โรงพยาบาลแม่ทา" style="height:46px; width:auto; object-fit:contain;">
       </div>
       <div style="text-align:left; flex:1; padding-left:4px;">
-        <div style="font-size:0.86rem; color:#0d4a44; font-weight:800;">กระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
-        <h2 style="margin:0; font-size:1.18rem; font-weight:800; color:#0f2942; line-height:1.25;">ตารางกินยาวาร์ฟารินประจำตัว &amp; กระดาษเช็คกินยา<br><span style="font-size:1.02rem; color:#0d4a44; white-space:nowrap;">(นำมาด้วยในวันนัด)</span></h2>
+        <div style="font-size:0.85rem; color:#0d4a44; font-weight:800; line-height:1.4; margin-bottom:2px;">กระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
+        <h2 style="margin:0; font-size:1.14rem; font-weight:800; color:#0f2942; line-height:1.3;">ตารางกินยาวาร์ฟารินประจำตัว &amp; กระดาษเช็คกินยา<br><span style="font-size:0.98rem; color:#0d4a44; white-space:nowrap;">(นำมาด้วยในวันนัด)</span></h2>
       </div>
-      <div style="text-align:right; font-size:0.82rem; font-weight:700; color:#334155; white-space:nowrap;">
-        <div>พิมพ์เมื่อ: ${formatThaiShort(new Date())}</div>
+      <div style="text-align:right; font-size:0.8rem; font-weight:700; color:#334155; white-space:nowrap;">
+        <div>พิมพ์เมื่อ: ${formatThaiShort(new Date())}${hasPage2 ? ' • <strong style="color:#0f2942;">แผ่นที่ 1/2</strong>' : ''}</div>
         <div>แนวทาง รพ.แม่ทา 1 ต.ค. 69</div>
       </div>
     </div>
@@ -1629,48 +1703,90 @@ function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
 
     <div class="a4-sec-title">
       <span>1. รูปเม็ดยาที่ต้องกินในแต่ละวัน (กินวันละ 1 ครั้ง เวลาเดียวกันทุกวัน มักแนะนำก่อนนอน)</span>
-      <span style="font-size:0.86rem; font-weight:800;">½ = หักครึ่งเม็ด</span>
+      <span style="font-size:0.84rem; font-weight:800;">½ = หักครึ่งเม็ด</span>
     </div>
     <div class="cal-grid" style="gap:5px;">${stripHtml}</div>
 
     <div class="a4-sec-title">
-      <span>2. ตารางเช็คกินยาประจำวัน (เทียบสีเม็ดยาและขีดถูก ✓ ในช่อง ☐ ทุกวัน)</span>
-      <span style="font-size:0.86rem; font-weight:800;">ระยะเวลา ${fuWeeks} สัปดาห์ (${fuWeeks * 7} วัน)</span>
+      <span style="white-space:nowrap;">2. ตารางเช็คกินยาประจำวัน (เช็ค ✓ ในช่อง ☐ ทุกวัน)</span>
+      <span style="font-size:0.84rem; font-weight:800; white-space:nowrap;">${p1Sec2Right}</span>
     </div>
-    <table class="chk-cal-tbl ${isCompact ? 'compact' : ''}">
-      <thead>
-        <tr><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัส</th><th>ศุกร์</th><th>เสาร์</th><th>อาทิตย์</th></tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
+    <table class="chk-cal-tbl ${p1Cal.rows >= 6 ? 'compact' : ''}">
+      <thead><tr><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัส</th><th>ศุกร์</th><th>เสาร์</th><th>อาทิตย์</th></tr></thead>
+      <tbody>${p1Cal.html}</tbody>
     </table>
 
     <div class="a4-advice-grid">
       <div class="a4-advice-box personal">
         <div class="a4-adv-title" style="color:#0d4a44;">3. คำแนะนำเฉพาะตัวของคุณ<br><span style="white-space:nowrap;">(ผัก • ผลไม้ • สมุนไพร • ยา)</span></div>
         ${specialHtml}
-        <ul>
-          ${advList.map(a => `<li>${a}</li>`).join('')}
-        </ul>
+        <ul>${advList.map(a => `<li>${a}</li>`).join('')}</ul>
       </div>
       <div class="a4-advice-box danger">
         <div class="a4-adv-title" style="color:#991b1b;">4. อาการเลือดออกอันตราย<br>รีบมา รพ.แม่ทา ทันที!</div>
         <ul>
-          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟันผิดปกติ</li>
+          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟัน<span style="white-space:nowrap;">ผิดปกติ</span></li>
           <li><strong>จ้ำเลือดเขียวช้ำตามตัว</strong> โดยไม่ได้กระแทก</li>
-          <li><strong>ปัสสาวะสีแดง / สีน้ำล้างเนื้อ</strong> หรืออุจจาระสีดำเหนียว</li>
+          <li><strong>ปัสสาวะสีแดง / สีน้ำล้างเนื้อ</strong> หรืออุจจาระ<span style="white-space:nowrap;">สีดำเหนียว</span></li>
           <li><strong>อาเจียนเป็นเลือด</strong> ปวดศีรษะรุนแรง หรือ<span style="white-space:nowrap;">แขนขาอ่อนแรง</span></li>
         </ul>
-        <div style="margin-top:8px; padding:7px 9px; background:#ffffff; border:1.5px solid #dc2626; border-radius:6px; font-weight:800; font-size:0.95rem; color:#991b1b;">
-          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยา<span style="white-space:nowrap;">เข้ากล้ามเนื้อ (IM)</span>
+        <div style="margin-top:7px; padding:6px 9px; background:#ffffff; border:1.5px solid #dc2626; border-radius:6px; font-weight:800; font-size:0.92rem; line-height:1.42; color:#991b1b;">
+          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้ง<br>ว่ากินยา<span style="white-space:nowrap;">วาร์ฟาริน</span>อยู่ และห้ามฉีดยา<span style="white-space:nowrap;">เข้ากล้ามเนื้อ (IM)</span>
         </div>
       </div>
     </div>
 
     <div class="a4-footer">
-      <div>ผลิตสื่อโดย กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
-      <div>สอบถามเรื่องยาติดต่อ ห้องจ่ายยาผู้ป่วยนอก (OPD) โรงพยาบาลแม่ทา</div>
+      <div style="white-space:nowrap;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จ.ลำพูน${hasPage2 ? ' • <strong>แผ่นที่ 1/2 (ดูต่อแผ่นที่ 2)</strong>' : ''}</div>
+      <div style="white-space:nowrap;">สอบถามเรื่องยา: ห้องจ่ายยาผู้ป่วยนอก (OPD) รพ.แม่ทา</div>
     </div>
-  `;
+  </div>`;
+
+  if (hasPage2) {
+    const p2StartDate = new Date(startDate); p2StartDate.setDate(startDate.getDate() + 28);
+    const p2SpanRowsEst = Math.ceil((jsToMonIdx(p2StartDate.getDay()) + (fuDays - 28 + 1)) / 7);
+    const p2PillSz = p2SpanRowsEst <= 6 ? 30 : (p2SpanRowsEst <= 9 ? 25 : 21);
+    const p2TblCls = p2SpanRowsEst <= 6 ? 'p2-lg' : (p2SpanRowsEst <= 9 ? 'p2-md' : 'p2-sm');
+    const p2Cal = buildCalRows(28, fuDays, p2PillSz);
+    const p2Name = (document.getElementById('ptName')?.value || '').trim() || '.................................';
+
+    out += `
+  <div class="w-a4-page">
+    <div class="w-p2-banner">
+      <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+        <img src="${MOPH_LOGO_URI}" alt="สธ." style="width:40px; height:40px; object-fit:contain;">
+        <img src="${MAETHA_LOGO_URI}" alt="รพ.แม่ทา" style="height:36px; width:auto; object-fit:contain;">
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.82rem; color:#0d4a44; font-weight:800; line-height:1.45; margin-bottom:3px;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา • ตารางเช็คกินยาวาร์ฟารินต่อเนื่อง <span style="white-space:nowrap;">(แผ่นที่ 2)</span></div>
+        <div style="font-size:0.93rem; font-weight:800; color:#0f2942; line-height:1.45;">ผู้ป่วย: ${p2Name} &nbsp;|&nbsp; <span style="white-space:nowrap;">ขนาดยา: <span style="color:#1d4ed8;">${Number(totalMgWk.toFixed(2))} mg/สัปดาห์</span></span></div>
+        <div style="font-size:0.93rem; font-weight:800; color:#0f2942; line-height:1.45; margin-top:2px;"><span style="white-space:nowrap;">วันนัดตรวจเลือด: <span style="color:#b45309;">${formatThaiFull(fuDate)}</span></span></div>
+      </div>
+      <div style="background:#0f2942; color:#fff; padding:4px 12px; border-radius:999px; font-size:0.86rem; font-weight:800; white-space:nowrap;">แผ่นที่ 2 / 2</div>
+    </div>
+
+    <div class="a4-sec-title" style="margin-top:4px;">
+      <span style="white-space:nowrap;">ตารางเช็คกินยาประจำวัน (ต่อ: ${formatThaiShort(p2StartDate)} – ${formatThaiShort(fuDate)})</span>
+      <span style="font-size:0.84rem; font-weight:800; white-space:nowrap;">เช็ค ✓ ในช่อง ☐ ทุกวัน</span>
+    </div>
+
+    <table class="chk-cal-tbl ${p2TblCls}">
+      <thead><tr><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัส</th><th>ศุกร์</th><th>เสาร์</th><th>อาทิตย์</th></tr></thead>
+      <tbody>${p2Cal.html}</tbody>
+    </table>
+
+    <div class="w-p2-remind">
+      <span>★ นำกระดาษใบนี้มาด้วยในวันนัดตรวจเลือด <span style="white-space:nowrap;">(${formatThaiFull(fuDate)})</span> • หากมีเลือดออกผิดปกติ/จ้ำเลือด/อุจจาระดำ รีบมา รพ.แม่ทา ทันที!</span>
+      <span style="white-space:nowrap;">ห้ามฉีดยาเข้ากล้ามเนื้อ (IM)</span>
+    </div>
+
+    <div class="a4-footer">
+      <div style="white-space:nowrap;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จ.ลำพูน • แผ่นที่ 2/2 (ต่อจากแผ่นที่ 1)</div>
+      <div style="white-space:nowrap;">สอบถามเรื่องยา: ห้องจ่ายยาผู้ป่วยนอก (OPD) รพ.แม่ทา</div>
+    </div>
+  </div>`;
+  }
+  return out;
 }
 
 function openPrintPreview() {
