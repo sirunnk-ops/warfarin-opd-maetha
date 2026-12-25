@@ -1611,8 +1611,8 @@ function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
         <img src="${MAETHA_LOGO_URI}" alt="Logo โรงพยาบาลแม่ทา" style="height:48px; width:auto; object-fit:contain;">
       </div>
       <div style="text-align:left; flex:1; padding-left:4px;">
-        <div style="font-size:0.86rem; color:#166534; font-weight:800;">กระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
-        <h2 style="margin:0; font-size:1.18rem; font-weight:800; color:#0f2942; line-height:1.2; white-space:nowrap;">ตารางกินยาวาร์ฟารินประจำตัว &amp; กระดาษเช็คกินยา (นำมาด้วยในวันนัด)</h2>
+        <div style="font-size:0.86rem; color:#0d4a44; font-weight:800;">กระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
+        <h2 style="margin:0; font-size:1.18rem; font-weight:800; color:#0f2942; line-height:1.25;">ตารางกินยาวาร์ฟารินประจำตัว &amp; กระดาษเช็คกินยา<br><span style="font-size:1.02rem; color:#0d4a44; white-space:nowrap;">(นำมาด้วยในวันนัด)</span></h2>
       </div>
       <div style="text-align:right; font-size:0.82rem; font-weight:700; color:#334155; white-space:nowrap;">
         <div>พิมพ์เมื่อ: ${formatThaiShort(new Date())}</div>
@@ -1623,7 +1623,7 @@ function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
     <div class="a4-card-meta">
       <div><div class="a4-meta-lbl">ชื่อ-นามสกุลผู้ป่วย</div><div class="a4-meta-val">${ptName}</div></div>
       <div><div class="a4-meta-lbl">ขนาดยารวมต่อสัปดาห์</div><div class="a4-meta-val" style="color:#1d4ed8;">${Number(totalMgWk.toFixed(2))} mg/สัปดาห์</div></div>
-      <div><div class="a4-meta-lbl">INR วันนี้ / เป้าหมาย</div><div class="a4-meta-val">${inr.toFixed(2)} (เป้า ${target})</div></div>
+      <div><div class="a4-meta-lbl">INR วันนี้ / เป้าหมาย</div><div class="a4-meta-val">${inr.toFixed(2)} <span style="white-space:nowrap;">(เป้า ${target})</span></div></div>
       <div><div class="a4-meta-lbl">วันนัดตรวจเลือดครั้งถัดไป</div><div class="a4-meta-val" style="color:#b45309;">${formatThaiFull(fuDate)}</div></div>
     </div>
 
@@ -1646,22 +1646,22 @@ function buildPersonalizedA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
 
     <div class="a4-advice-grid">
       <div class="a4-advice-box personal">
-        <div class="a4-adv-title" style="color:#166534;">3. คำแนะนำเฉพาะตัวของคุณ (ผัก • ผลไม้ • สมุนไพร • ยา)</div>
+        <div class="a4-adv-title" style="color:#0d4a44;">3. คำแนะนำเฉพาะตัวของคุณ<br><span style="white-space:nowrap;">(ผัก • ผลไม้ • สมุนไพร • ยา)</span></div>
         ${specialHtml}
         <ul>
           ${advList.map(a => `<li>${a}</li>`).join('')}
         </ul>
       </div>
       <div class="a4-advice-box danger">
-        <div class="a4-adv-title" style="color:#991b1b;">4. อาการเลือดออกอันตราย — รีบมา รพ.แม่ทา ทันที!</div>
+        <div class="a4-adv-title" style="color:#991b1b;">4. อาการเลือดออกอันตราย<br>รีบมา รพ.แม่ทา ทันที!</div>
         <ul>
-          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟันมากผิดปกติ</li>
+          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟันผิดปกติ</li>
           <li><strong>จ้ำเลือดเขียวช้ำตามตัว</strong> โดยไม่ได้กระแทก</li>
           <li><strong>ปัสสาวะสีแดง / สีน้ำล้างเนื้อ</strong> หรืออุจจาระสีดำเหนียว</li>
-          <li><strong>อาเจียนเป็นเลือด</strong> หรือปวดศีรษะรุนแรง / แขนขาอ่อนแรง</li>
+          <li><strong>อาเจียนเป็นเลือด</strong> ปวดศีรษะรุนแรง หรือ<span style="white-space:nowrap;">แขนขาอ่อนแรง</span></li>
         </ul>
         <div style="margin-top:8px; padding:7px 9px; background:#ffffff; border:1.5px solid #dc2626; border-radius:6px; font-weight:800; font-size:0.95rem; color:#991b1b;">
-          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยาเข้ากล้ามเนื้อ (IM)
+          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยา<span style="white-space:nowrap;">เข้ากล้ามเนื้อ (IM)</span>
         </div>
       </div>
     </div>
