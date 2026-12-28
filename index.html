@@ -867,7 +867,7 @@
           <span>1-Click Copy HOSxP / HIS Notes (สร้างข้อความอัตโนมัติ)</span>
           <div class="hosxp-lang-bar" role="group" aria-label="HOSxP Copy Mode">
             <button type="button" class="hosxp-lang-btn active" id="hosxpBtnEn" onclick="setHosxpLang('en')">HOSxP EN (กัน ???)</button>
-            <button type="button" class="hosxp-lang-btn" id="hosxpBtnTh" onclick="setHosxpLang('th')">ภาษาไทย (กด TH ก่อนคัดลอก)</button>
+            <button type="button" class="hosxp-lang-btn" id="hosxpBtnTh" onclick="setHosxpLang('th')">ภาษาไทย (v4 / ผ่าน Notepad)</button>
           </div>
         </div>
         <div id="hosxpLangHint" class="hosxp-lang-hint en">โหมด HOSxP-Safe (EN/ASCII): คัดลอกวางใน HOSxP v3 ได้ทันที ไม่ต้องสลับแป้นพิมพ์ ไม่มีเครื่องหมาย ???</div>
@@ -1585,7 +1585,7 @@ function updateHosxpLangUi() {
     hint.className = 'hosxp-lang-hint ' + HOSXP_LANG;
     hint.textContent = HOSXP_LANG === 'en'
       ? 'โหมด HOSxP-Safe (EN/ASCII): คัดลอกวางใน HOSxP v3 ได้ทันที ไม่ต้องสลับแป้นพิมพ์ ไม่มีเครื่องหมาย ???'
-      : 'โหมดภาษาไทย (TIS-620): ก่อนกดคัดลอก กรุณาสลับแป้นพิมพ์ Windows เป็น TH เพื่อให้ HOSxP v3 แสดงภาษาไทยถูกต้อง';
+      : 'โหมดภาษาไทย: สำหรับ HOSxP v4 / เอกสารทั่วไป — หากใช้ HOSxP v3 บน Chrome แล้วขึ้น ??? แนะนำใช้โหมด HOSxP EN (วางได้ทันที 100%) หรือวางผ่าน Notepad ก่อน';
   }
 }
 
@@ -1604,7 +1604,7 @@ function copyNote(id) {
   el.select();
   const okMsg = HOSXP_LANG === 'en'
     ? 'คัดลอกข้อความ HOSxP-Safe (EN/ASCII) แล้ว — วางใน HOSxP ได้ทันทีไม่ติด ???'
-    : 'คัดลอกภาษาไทยแล้ว (HOSxP v3: สลับแป้นพิมพ์เป็น TH ก่อนกดคัดลอก)';
+    : 'คัดลอกภาษาไทยแล้ว (HOSxP v3: หากขึ้น ??? แนะนำโหมด HOSxP EN หรือวางผ่าน Notepad)';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(clean).then(() => showToast(okMsg)).catch(() => {
       document.execCommand('copy');
