@@ -335,7 +335,13 @@
     font-weight: 700;
     color: var(--navy);
   }
-  .note-text {
+  .hosxp-lang-bar { display: inline-flex; align-items: center; gap: 3px; background: #e2e8f0; padding: 3px; border-radius: 9px; border: 1px solid #cbd5e1; }
+.hosxp-lang-btn { border: none; background: transparent; color: #334155; font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+.hosxp-lang-btn.active { background: #0f2942; color: #ffffff; box-shadow: 0 1px 3px rgba(15,41,66,0.22); }
+.hosxp-lang-hint { font-size: 0.78rem; font-weight: 600; padding: 6px 10px; border-radius: 7px; margin-bottom: 10px; line-height: 1.4; }
+.hosxp-lang-hint.en { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.hosxp-lang-hint.th { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.note-text {
     width: 100%;
     border: 1px solid #e2e8f0;
     border-radius: 6px;
@@ -857,9 +863,14 @@
 
       <!-- Card 4: 1-Click HIS Notes -->
       <div class="card">
-        <div class="card-title">
-          <span>1-Click Copy HIS Notes (สร้างข้อความอัตโนมัติ)</span>
+        <div class="card-title" style="flex-wrap:wrap; gap:8px;">
+          <span>1-Click Copy HOSxP / HIS Notes (สร้างข้อความอัตโนมัติ)</span>
+          <div class="hosxp-lang-bar" role="group" aria-label="HOSxP Copy Mode">
+            <button type="button" class="hosxp-lang-btn active" id="hosxpBtnEn" onclick="setHosxpLang('en')">HOSxP EN (กัน ???)</button>
+            <button type="button" class="hosxp-lang-btn" id="hosxpBtnTh" onclick="setHosxpLang('th')">ภาษาไทย (กด TH ก่อนคัดลอก)</button>
+          </div>
         </div>
+        <div id="hosxpLangHint" class="hosxp-lang-hint en">โหมด HOSxP-Safe (EN/ASCII): คัดลอกวางใน HOSxP v3 ได้ทันที ไม่ต้องสลับแป้นพิมพ์ ไม่มีเครื่องหมาย ???</div>
         <div class="note-item">
           <div class="note-item-hdr">
             <span>1) Note ประเมินความร่วมมือในการใช้ยา (Adherence)</span>
@@ -1306,22 +1317,26 @@ function recalcAll() {
   // 3. Concordance Check
   const cBadge = document.getElementById('concordanceBadge');
   const cDetail = document.getElementById('concordanceDetail');
-  let cStatusText = '';
+  let cStatusText = '', cStatusTextEn = '';
+  const totFixed = Number(totalMgWk.toFixed(2));
   if (rec.critical) {
     cBadge.className = 'pill-badge danger';
     cBadge.textContent = 'เคสวิกฤต (ตรวจสอบ Off/Admit)';
     cDetail.textContent = `ต้อง Off Warfarin / Admit และให้ Vit K1 ตามแนวทาง รพ.แม่ทา`;
     cStatusText = 'เคสวิกฤต (ต้อง Off Warfarin / Admit / Vit K1)';
+    cStatusTextEn = 'Critical case (Off Warfarin / Admit / Vit K1)';
   } else if (totalMgWk >= rec.minDose - 0.01 && totalMgWk <= rec.maxDose + 0.01) {
     cBadge.className = 'pill-badge ok';
     cBadge.textContent = 'สอดคล้องกับแนวทาง';
-    cDetail.textContent = `สั่งจริง ${totalMgWk} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) อยู่ในช่วงแนะนำ (${rec.minDose}–${rec.maxDose} mg/wk)`;
+    cDetail.textContent = `สั่งจริง ${totFixed} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) อยู่ในช่วงแนะนำ (${rec.minDose}–${rec.maxDose} mg/wk)`;
     cStatusText = 'สอดคล้องกับแนวทาง รพ.แม่ทา ฉบับ 1 ต.ค. 2569';
+    cStatusTextEn = 'Concordant with Maetha Guide (1 Oct 2026)';
   } else {
     cBadge.className = 'pill-badge warn';
     cBadge.textContent = 'นอกช่วงแนวทาง';
-    cDetail.textContent = `สั่งจริง ${totalMgWk} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) | แนวทางแนะนำ ${rec.minDose}–${rec.maxDose} mg/wk`;
-    cStatusText = `ปรับนอกช่วงแนวทาง (สั่งจริง ${totalMgWk} mg/wk vs แนะนำ ${rec.minDose}-${rec.maxDose} mg/wk)`;
+    cDetail.textContent = `สั่งจริง ${totFixed} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) | แนวทางแนะนำ ${rec.minDose}–${rec.maxDose} mg/wk`;
+    cStatusText = `ปรับนอกช่วงแนวทาง (สั่งจริง ${totFixed} mg/wk vs แนะนำ ${rec.minDose}-${rec.maxDose} mg/wk)`;
+    cStatusTextEn = `Discordant (Actual ${totFixed} mg/wk vs Guide ${rec.minDose}-${rec.maxDose} mg/wk)`;
   }
 
   // 4. Visual Pill Calendar
@@ -1343,20 +1358,42 @@ function recalcAll() {
     document.getElementById('previewPaperInner').innerHTML = a4Html;
   }
 
-  // 5. Auto-generate 1-Click HIS Notes
+  // 5. Auto-generate 1-Click HOSxP / HIS Notes (EN ASCII default vs TH TIS-620)
   const dispSummary = STRENGTHS.map(s => {
     const cnt = parseInt(document.getElementById(`rowDisp_${s.mg}`).textContent, 10);
     return cnt > 0 ? `W${s.mg}=${cnt}t` : null;
   }).filter(Boolean).join(', ');
+  const enFuDate = formatEnFuDate(dNext);
+  const enFuDur = (fuDays % 7 === 0) ? `${fuDays / 7} wk (${fuDays} d)` : `${fuDays} d`;
+  const pctStr = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
 
-  document.getElementById('noteAdherence').value =
-    `ใช้ยาวาร์ฟารินถูกต้อง ไม่ลืม = ${oldDose} mg/wk , no sig drug and food interaction (INR ${inr.toFixed(2)}, Target ${target})`;
-  document.getElementById('notePlan').value =
-    `INR ${inr.toFixed(2)} (target ${target}) | เดิม ${oldDose} mg/wk -> แนวทาง รพ.แม่ทา: ${rec.shortPlan} | ปรับจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${dispSummary || 'Off'}) นัด ${formatFuLabel(fuDays)} (${thaiDate})`;
-  document.getElementById('notePopup').value =
-    `ผู้ป่วยได้รับยาวาร์ฟาริน (warfarin) โปรดระมัดระวังการใช้ยาร่วมกัน หลีกเลี่ยงการฉีดยาเข้ากล้ามเนื้อ (IM) Dx: ${dx} | Target INR: ${target}`;
-  document.getElementById('noteCqi').value =
-    `[Audit แนวทาง รพ.แม่ทา 1 ต.ค. 69] INR=${inr.toFixed(2)} (Target ${target}) | เดิม ${oldDose} -> ใหม่ ${Number(totalMgWk.toFixed(2))} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) | ผลประเมิน: ${cStatusText}`;
+  if (HOSXP_LANG === 'en') {
+    document.getElementById('noteAdherence').value = sanitizeHosxp(
+      `Warfarin adherence good, no missed dose = ${oldDose} mg/wk, no sig drug/food interaction (INR ${inr.toFixed(2)}, Target ${target})`, 'en'
+    );
+    document.getElementById('notePlan').value = sanitizeHosxp(
+      `INR ${inr.toFixed(2)} (target ${target}) | Prev ${oldDose} mg/wk -> Maetha Guide: ${rec.shortPlan} | New ${totFixed} mg/wk (Disp ${enFuDur}: ${dispSummary || 'Off'}) | F/U ${enFuDate}`, 'en'
+    );
+    document.getElementById('notePopup').value = sanitizeHosxp(
+      `On Warfarin - check DDI, avoid IM injection | Dx: ${dx} | Target INR: ${target}`, 'en'
+    );
+    document.getElementById('noteCqi').value = sanitizeHosxp(
+      `[Audit Maetha Guide 1 Oct 2026] INR=${inr.toFixed(2)} (Target ${target}) | Prev ${oldDose} -> New ${totFixed} mg/wk (${pctStr}) | Status: ${cStatusTextEn}`, 'en'
+    );
+  } else {
+    document.getElementById('noteAdherence').value = sanitizeHosxp(
+      `ใช้ยาวาร์ฟารินถูกต้อง ไม่ลืม = ${oldDose} mg/wk , no sig drug and food interaction (INR ${inr.toFixed(2)}, Target ${target})`, 'th'
+    );
+    document.getElementById('notePlan').value = sanitizeHosxp(
+      `INR ${inr.toFixed(2)} (target ${target}) | เดิม ${oldDose} mg/wk -> แนวทาง รพ.แม่ทา: ${rec.shortPlan} | ปรับจริง ${totFixed} mg/wk (${dispSummary || 'Off'}) นัด ${formatFuLabel(fuDays)} (${thaiDate})`, 'th'
+    );
+    document.getElementById('notePopup').value = sanitizeHosxp(
+      `ผู้ป่วยได้รับยาวาร์ฟาริน (warfarin) โปรดระมัดระวังการใช้ยาร่วมกัน หลีกเลี่ยงการฉีดยาเข้ากล้ามเนื้อ (IM) Dx: ${dx} | Target INR: ${target}`, 'th'
+    );
+    document.getElementById('noteCqi').value = sanitizeHosxp(
+      `[Audit แนวทาง รพ.แม่ทา 1 ต.ค. 69] INR=${inr.toFixed(2)} (Target ${target}) | เดิม ${oldDose} -> ใหม่ ${totFixed} mg/wk (${pctStr}) | ผลประเมิน: ${cStatusText}`, 'th'
+    );
+  }
 }
 
 // Smart Regimen Suggester (distributes mg/wk across 7 days with minimal pill splitting)
@@ -1502,14 +1539,80 @@ function switchTab(id, btn) {
   btn.classList.add('active');
 }
 
+let HOSXP_LANG = (function() {
+  try { return localStorage.getItem('maetha_hosxp_lang') === 'th' ? 'th' : 'en'; } catch (e) { return 'en'; }
+})();
+
+function formatEnFuDate(d) {
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+  const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const be = d.getFullYear() + 543;
+  return `${wd} ${d.getDate()} ${mo} ${d.getFullYear()} (${dd}/${mm}/${be})`;
+}
+
+function sanitizeHosxp(str, mode) {
+  if (!str) return '';
+  let s = String(str)
+    .replace(/[\u2192\u2794\u279C]/g, '->')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/[\u2022\u00B7]/g, '|')
+    .replace(/\u2265/g, '>=')
+    .replace(/\u2264/g, '<=')
+    .replace(/\u00D7/g, 'x')
+    .replace(/\u00BD/g, '0.5')
+    .replace(/\u00B1/g, '+/-')
+    .replace(/[\u00B5\u03BC]/g, 'u')
+    .replace(/\u2248/g, '~')
+    .replace(/\u0394/g, 'd')
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]/g, '');
+  if (mode === 'en') {
+    s = s.replace(/[^\x09\x0A\x0D\x20-\x7E]/g, '');
+  }
+  return s.replace(/[ \t]{2,}/g, ' ').replace(/ +\n/g, '\n').trim();
+}
+
+function updateHosxpLangUi() {
+  const bEn = document.getElementById('hosxpBtnEn');
+  const bTh = document.getElementById('hosxpBtnTh');
+  const hint = document.getElementById('hosxpLangHint');
+  if (bEn) bEn.classList.toggle('active', HOSXP_LANG === 'en');
+  if (bTh) bTh.classList.toggle('active', HOSXP_LANG === 'th');
+  if (hint) {
+    hint.className = 'hosxp-lang-hint ' + HOSXP_LANG;
+    hint.textContent = HOSXP_LANG === 'en'
+      ? 'โหมด HOSxP-Safe (EN/ASCII): คัดลอกวางใน HOSxP v3 ได้ทันที ไม่ต้องสลับแป้นพิมพ์ ไม่มีเครื่องหมาย ???'
+      : 'โหมดภาษาไทย (TIS-620): ก่อนกดคัดลอก กรุณาสลับแป้นพิมพ์ Windows เป็น TH เพื่อให้ HOSxP v3 แสดงภาษาไทยถูกต้อง';
+  }
+}
+
+function setHosxpLang(lang) {
+  HOSXP_LANG = (lang === 'th') ? 'th' : 'en';
+  try { localStorage.setItem('maetha_hosxp_lang', HOSXP_LANG); } catch (e) {}
+  updateHosxpLangUi();
+  recalcAll();
+}
+
 function copyNote(id) {
   const el = document.getElementById(id);
+  if (!el || !el.value) return;
+  const clean = sanitizeHosxp(el.value, HOSXP_LANG);
+  el.value = clean;
   el.select();
+  const okMsg = HOSXP_LANG === 'en'
+    ? 'คัดลอกข้อความ HOSxP-Safe (EN/ASCII) แล้ว — วางใน HOSxP ได้ทันทีไม่ติด ???'
+    : 'คัดลอกภาษาไทยแล้ว (HOSxP v3: สลับแป้นพิมพ์เป็น TH ก่อนกดคัดลอก)';
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(el.value).then(() => showToast('คัดลอกข้อความลง HIS เรียบร้อย'));
+    navigator.clipboard.writeText(clean).then(() => showToast(okMsg)).catch(() => {
+      document.execCommand('copy');
+      showToast(okMsg);
+    });
   } else {
     document.execCommand('copy');
-    showToast('คัดลอกข้อความลง HIS เรียบร้อย');
+    showToast(okMsg);
   }
 }
 
@@ -1812,6 +1915,7 @@ function closePrintPreview() {
 initDoseTable();
 initHasBled();
 renderInteractions();
+updateHosxpLangUi();
 recalcAll();
 </script>
 </body>
